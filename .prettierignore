@@ -1,0 +1,9 @@
+package-lock.json
+ASSESSMENT-CHECKLIST.md
+assessment/
+prompts/
+screenshots/
+test-reports/
+.qodo/
+dist/
+coverage/
