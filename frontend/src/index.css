@@ -1,0 +1,542 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color: #201832;
+  background: #f8f7fb;
+  font-family: var(--font-sans);
+  --ink: #201832;
+  --muted: #605873;
+  --accent: #6030c1;
+  --accent-dark: #4b1d9f;
+  --border: #e6e0ef;
+  --paper: #fff;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+}
+h1,
+h2,
+h3 {
+  color: inherit;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+}
+h3 {
+  font-size: 1.28rem;
+}
+p {
+  line-height: 1.6;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.page-width {
+  width: min(100% - 3rem, 73rem);
+  margin-inline: auto;
+}
+.page-content {
+  padding-block: 2rem 3.5rem;
+  min-height: calc(100svh - 4.4rem);
+}
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 4.4rem;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.23rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  width: 2rem;
+  aspect-ratio: 1;
+  color: white;
+  background: var(--accent);
+}
+.top-nav {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  align-items: center;
+}
+.top-nav a {
+  padding: 0.58rem 0.72rem;
+  border-radius: 0.58rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.top-nav a[aria-current="page"] {
+  color: var(--accent-dark);
+  background: #f1eafb;
+}
+.top-nav a:hover {
+  color: var(--accent-dark);
+}
+.muted {
+  color: var(--muted);
+}
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 5;
+  transform: translateY(-200%);
+  background: white;
+  padding: 0.6rem;
+}
+.skip-link:focus {
+  transform: none;
+}
+.surface {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 1.15rem;
+}
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+  min-height: min(40rem, 73vh);
+}
+.auth-hero {
+  border-radius: 1.15rem;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.35rem, 4vw, 3rem);
+  background:
+    linear-gradient(0deg, #160e29ee, #23052e00 80%),
+    #221335 url("/images/concert-venue.png") center / cover no-repeat;
+}
+.auth-hero p {
+  margin-top: 0.8rem;
+  max-width: 28rem;
+  color: #f2e7fa;
+}
+.auth-panel {
+  align-self: center;
+  padding: clamp(1.35rem, 4vw, 2.7rem);
+  display: grid;
+  gap: 0.85rem;
+}
+.form-stack {
+  display: grid;
+  gap: 0.95rem;
+  margin-block: 0.65rem;
+}
+label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  min-width: 0;
+}
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d6ccdf;
+  border-radius: 0.63rem;
+  background: white;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.7rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.62rem;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.button-primary {
+  background: var(--accent);
+  color: white;
+}
+.button-primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+.button-quiet {
+  border-color: var(--border);
+  background: white;
+  color: var(--ink);
+}
+.button-quiet:hover:not(:disabled) {
+  background: #f5effc;
+}
+.button:disabled {
+  cursor: not-allowed;
+  color: #605873;
+  background: #eeeaf4;
+  border-color: #e6e0ef;
+}
+.text-link {
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.notice {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  background: #f1eafa;
+  color: #452579;
+  font-size: 0.9rem;
+}
+.notice-error {
+  color: #842935;
+  background: #fff0f1;
+  border: 1px solid #f4cbd2;
+}
+.empty {
+  padding: 2.1rem 1.2rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+}
+.page-stack {
+  @apply grid gap-6;
+}
+.section-stack {
+  @apply grid gap-3.5;
+}
+.event-hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: 17rem;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(90deg, #170e2df5 3%, #170e2d8f 52%, #170e2d13),
+    #251334 url("/images/concert-venue.png") center 57% / cover no-repeat;
+  color: white;
+}
+.event-hero p {
+  color: #f0e6fd;
+  margin-top: 0.7rem;
+}
+.filter-form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.2rem;
+}
+.filter-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.button-row {
+  @apply flex flex-wrap items-center gap-2;
+}
+.event-grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+.event-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+}
+.event-cap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-height: 5.6rem;
+  padding: 0.9rem 1rem;
+  background:
+    radial-gradient(ellipse at 90% 0%, #f5cfff, transparent 75%),
+    linear-gradient(120deg, #e5dcfd, #f7effc);
+}
+.calendar-date {
+  display: grid;
+  text-align: center;
+  min-width: 3rem;
+  color: #3f1c78;
+  border-radius: 0.6rem;
+  background: #ffffffda;
+  padding: 0.25rem 0.5rem;
+  line-height: 1.15;
+}
+.calendar-date strong {
+  font-size: 1.4rem;
+}
+.calendar-date span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.24rem 0.6rem;
+  overflow-wrap: anywhere;
+  font-weight: 750;
+  color: #532592;
+  background: #f1e8fc;
+  border-radius: 99px;
+  font-size: 0.78rem;
+}
+.event-cap .tag {
+  background: #ffffffdb;
+}
+.event-body {
+  padding: 1rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.27rem;
+  overflow-wrap: anywhere;
+}
+.event-body .muted,
+.seat-label {
+  font-size: 0.86rem;
+}
+.event-code {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
+  margin-top: auto;
+}
+.event-code {
+  margin-bottom: 0.45rem;
+}
+.seat-label {
+  color: var(--muted);
+}
+.loading-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.notice-success {
+  color: #215d43;
+  background: #edf9f1;
+  border: 1px solid #cce7d8;
+}
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 31rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 1.05rem;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 14px 75px #21083744;
+}
+.dialog::backdrop {
+  background: #1d102c9c;
+}
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+.dialog-head h2 {
+  overflow-wrap: anywhere;
+}
+.icon-button {
+  width: 2.5rem;
+  padding: 0;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+}
+.price-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  background: #f6f1fb;
+}
+.page-heading {
+  display: grid;
+  gap: 0.55rem;
+  padding-block: 0.35rem;
+}
+.booking-list {
+  display: grid;
+  gap: 0.8rem;
+}
+.booking-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem;
+}
+.booking-detail {
+  display: grid;
+  gap: 0.48rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.booking-card h2 {
+  font-size: 1.45rem;
+}
+.booking-actions {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 0.15rem;
+  min-width: fit-content;
+}
+.booking-actions strong {
+  font-size: 1.25rem;
+}
+.booking-actions .button {
+  margin-top: 0.35rem;
+}
+.booking-time {
+  font-size: 0.82rem;
+}
+.tag-confirmed {
+  background: #e8f6ed;
+  color: #215d43;
+}
+.tag-cancelled {
+  background: #faeaf0;
+  color: #892440;
+}
+.button-danger {
+  color: white;
+  background: #a02b4c;
+}
+.button-danger:hover:not(:disabled) {
+  background: #862041;
+}
+.admin-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.admin-heading p {
+  margin-top: 0.5rem;
+}
+.admin-grid .card-footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+.edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.form-note {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 950px) {
+  .filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .auth-hero {
+    min-height: 15rem;
+  }
+  .site-header-inner {
+    gap: 0.6rem 1rem;
+    flex-wrap: wrap;
+    padding-block: 0.65rem;
+    justify-content: space-between;
+  }
+  .top-nav {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+  }
+  .page-width {
+    width: calc(100% - 1.6rem);
+  }
+  .page-content {
+    padding-top: 1.15rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-grid label:first-child {
+    grid-column: 1 / -1;
+  }
+  .event-hero {
+    min-height: 13rem;
+  }
+  .booking-card {
+    flex-direction: column;
+  }
+  .booking-actions {
+    justify-items: start;
+    border-top: 1px solid var(--border);
+    padding-top: 0.65rem;
+  }
+  .edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
