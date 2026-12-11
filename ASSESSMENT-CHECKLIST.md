@@ -1,6 +1,6 @@
 # Incubyte assessment checklist and implementation plan
 
-Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record independent checks against all four pages.
+Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record checks against all four pages. This checklist was updated after the four commits were created and pushed to the public repository.
 
 ## Original assessment requirements
 
@@ -34,29 +34,29 @@ Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pd
 | Complete | Build a modern, responsive React SPA using HTML5, CSS3, and Tailwind | `frontend/src/`, with semantic forms, reusable components, and shared styling. | Vitest and React Testing Library cover workflows. Browser QA checks desktop, tablet, mobile, keyboard access, and loading, empty, and error states. |
 | Complete | Provide registration and login forms | `AuthPage.tsx` calls both auth endpoints via a shared API client. | `AuthPage.test.tsx` covers validation, successful submission, and API errors. |
 | Complete | Show all upcoming events and provide search and filtering | `EventsPage.tsx` calls the protected listing/search endpoints and renders event information. | `EventsPage.test.tsx` covers listing, name and venue search, category/date/price controls, and request results. |
-| Complete | Provide a Book button that opens a quantity selection and is disabled for sold-out or started events | `EventCard.tsx`, `BookingForm.tsx`. | BookingFlow.test.tsx covers disabled buttons, validation, total display, booking success, and refreshed inventory. |
+| Complete | Provide a Book button that opens a quantity selection and is disabled for sold-out or started events | `EventCard.tsx`, `BookingForm.tsx`. | `BookingFlow.test.tsx` covers disabled buttons, validation, total display, booking success, and refreshed inventory. |
 | Complete | Provide My Bookings and offer cancellation only on eligible bookings | `BookingsPage.tsx`. | `BookingsPage.test.tsx` checks both statuses, cancellation eligibility, user feedback, and refreshing after cancellation. |
 | Complete | Provide admin UI to add, edit, delete, and add seats | `AdminPage.tsx` and reusable event forms. | `AdminPage.test.tsx` checks the role guard and the admin forms and actions. Chrome exercised all four mutations using a temporary admin account in the dedicated Atlas test database. |
-| Partial | Demonstrate meaningful, high-coverage TDD, especially backend Red–Green–Refactor | Phases 3 and 4 record actual failing and passing runs in their test reports. The assessment's commit-history evidence remains open pending commit approval. | Documented RED, GREEN, and refactor runs exist. Dated Git development evidence remains incomplete. See the final audit and commit plan. |
+| Partial | Demonstrate meaningful, high-coverage TDD, especially backend Red–Green–Refactor | Phases 3 and 4 record actual failing and passing runs in their test reports. The four published commits are broad snapshots, not a detailed chronological test-first history. | Documented RED, GREEN, and refactor runs exist. The Git history does not independently demonstrate each failing test followed by its implementation and passing test. See the final audit. |
 | Complete | Write readable, maintainable, documented code with clear naming and appropriate SOLID practices | Keep modules organized by domain with small request handlers and business logic in services. | Review code and run linting, type checks, tests, and builds. |
 
 ### Pages 3–4 — Process, AI transparency, and submission
 
 | Status | Requirement | Planned evidence |
 | --- | --- | --- |
-| Missing | Use Git and commit frequently with descriptive messages | Zero commits. Approve the proposed groups before the first commit. |
-| Partial | Co-author every commit that used AI, including tests, debugging, and scaffolding | The proposed Codex trailer is documented. Apply it on approved commits and confirm any additional attribution. |
+| Partial | Use Git and commit frequently with descriptive messages | Four descriptive commits were created and pushed to the public `main` branch: `c9d69e8` (workspace), `ffd749f` (backend), `054efb5` (frontend), and `b6dcd8e` (documentation). These are broad implementation snapshots and do not establish a detailed chronological TDD history. |
+| Complete | Co-author every commit that used AI, including tests, debugging, and scaffolding | All four commits include the OpenAI Codex co-author trailer. The documentation commit also includes the OpenAI ChatGPT co-author trailer. The trailers follow the assessment's requested format. |
 | Complete | Include a detailed README section titled exactly `My AI Usage` | README records ChatGPT, Codex, the ImageGen interaction, observed testing, manual work, and the author's own supplied reflection. |
 | Partial | Be prepared to discuss how AI was used effectively and responsibly at interview | The author's reflection is documented. Personal interview preparation remains the author's responsibility. |
-| Complete | Provide a comprehensive README with project explanation, local setup for both apps, screenshots, and AI section | README covers architecture, installation, Atlas, security, tests, ten verified screenshot links, and the completed My AI Usage section. |
+| Complete | Provide a comprehensive README with project explanation, local setup for both apps, screenshots, and AI section | README covers architecture, installation, Atlas, security, tests, ten screenshot links, and the completed My AI Usage section. |
 | Complete | Provide an actual test report | The Phase 3, Phase 4, and final reports record executed commands, test outcomes, coverage, and browser evidence. |
-| Missing | Include every complete AI conversation under root `prompts/` or via public share links | Two local Codex records are inventoried. Complete shareable Codex and ChatGPT transcripts are still outstanding. See prompts/INVENTORY.md. |
-| Partial | Fresh repository with the first commit dated after assessment receipt | Fresh main branch with zero commits. Confirm the receipt date and commit using the actual date after approval. |
+| Missing | Include every complete AI conversation under root `prompts/` or via public share links | Two local Codex records are inventoried as derived Markdown transcripts, not official native exports. The ChatGPT share link identifies one conversation but is not a complete account export. The complete original conversation-history requirement remains outstanding. See `prompts/INVENTORY.md`. |
+| Partial | Fresh repository with the first commit dated after assessment receipt | A fresh repository was used. The first commit is `c9d69e8`; compare its recorded commit date with the assessment receipt date to confirm this requirement. Do not infer or backdate the date. |
 | Complete | Submit original work | The initial workspace contained the PDF and empty tooling folders. The implementation originated here, with documented provenance for the generated image. |
-| Missing | Submit a public GitHub repository link or Git bundle | The author selected public GitHub. The destination, approved commits, and verified public link are pending. |
+| Complete | Submit a public GitHub repository link or Git bundle | Public repository published: https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking. The `main` branch was pushed and tracks `origin/main`. |
 | Not applicable | Submit a live deployment link for bonus credit | The assessment identifies deployment as a bonus. It is outside this submission audit. |
 
-## Additional user requirements and acceptance checks
+### Additional user requirements and acceptance checks
 
 | Status | Requirement | Planned verification |
 | --- | --- | --- |
@@ -82,10 +82,3 @@ prompts/
 screenshots/
 test-reports/
 README.md
-```
-
-Store users, events, and bookings in separate collections. Transactions make each inventory and booking update all-or-nothing. Booking eligibility, capacity, and cancellation status are checked where the mutation occurs. Use MongoDB Atlas with separately authorized development and test databases. Archive deleted events so they disappear from discovery and new booking while preserving existing history and eligible cancellation. Public registration creates regular users. Provision admin access through a local seed command with user-provided configuration.
-
-## Final verification
-
-All 89 tests passed in the final workspace run. The checklist contains 41 mandatory items and one optional item, with 34 Complete, 4 Partial, 3 Missing, and 1 Not applicable. The [final audit](test-reports/phase-5-final-audit.md) records the remaining actions and [proposed commit groups](test-reports/phase-5-commit-plan.md).
