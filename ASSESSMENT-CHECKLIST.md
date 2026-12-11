@@ -1,6 +1,6 @@
 # Incubyte assessment checklist and implementation plan
 
-Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record checks against all four pages. This checklist was updated after the four commits were created and pushed to the public repository.
+Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record checks against all four pages. This checklist was updated after the five commits were created and pushed to the public repository.
 
 ## Original assessment requirements
 
@@ -37,7 +37,7 @@ Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pd
 | Complete | Provide a Book button that opens a quantity selection and is disabled for sold-out or started events | `EventCard.tsx`, `BookingForm.tsx`. | `BookingFlow.test.tsx` covers disabled buttons, validation, total display, booking success, and refreshed inventory. |
 | Complete | Provide My Bookings and offer cancellation only on eligible bookings | `BookingsPage.tsx`. | `BookingsPage.test.tsx` checks both statuses, cancellation eligibility, user feedback, and refreshing after cancellation. |
 | Complete | Provide admin UI to add, edit, delete, and add seats | `AdminPage.tsx` and reusable event forms. | `AdminPage.test.tsx` checks the role guard and the admin forms and actions. Chrome exercised all four mutations using a temporary admin account in the dedicated Atlas test database. |
-| Partial | Demonstrate meaningful, high-coverage TDD, especially backend Red–Green–Refactor | Phases 3 and 4 record actual failing and passing runs in their test reports. The four published commits are broad snapshots, not a detailed chronological test-first history. | Documented RED, GREEN, and refactor runs exist. The Git history does not independently demonstrate each failing test followed by its implementation and passing test. See the final audit. |
+| Partial | Demonstrate meaningful, high-coverage TDD, especially backend Red–Green–Refactor | Phases 3 and 4 record actual failing and passing runs in their test reports. The five published commits are broad snapshots, not a detailed chronological test-first history. | Documented RED, GREEN, and refactor runs exist. The Git history does not independently demonstrate each failing test followed by its implementation and passing test. See the final audit. |
 | Complete | Write readable, maintainable, documented code with clear naming and appropriate SOLID practices | Keep modules organized by domain with small request handlers and business logic in services. | Review code and run linting, type checks, tests, and builds. |
 
 ### Pages 3–4 — Process, AI transparency, and submission
@@ -45,7 +45,7 @@ Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pd
 | Status | Requirement | Planned evidence |
 | --- | --- | --- |
 | Partial | Use Git and commit frequently with descriptive messages | Four descriptive commits were created and pushed to the public `main` branch: `c9d69e8` (workspace), `ffd749f` (backend), `054efb5` (frontend), and `b6dcd8e` (documentation). These are broad implementation snapshots and do not establish a detailed chronological TDD history. |
-| Complete | Co-author every commit that used AI, including tests, debugging, and scaffolding | All four commits include the OpenAI Codex co-author trailer. The documentation commit also includes the OpenAI ChatGPT co-author trailer. The trailers follow the assessment's requested format. |
+| Complete | Co-author every commit that used AI, including tests, debugging, and scaffolding | All five commits include the OpenAI Codex co-author trailer. The documentation commit also includes the OpenAI ChatGPT co-author trailer. The trailers follow the assessment's requested format. |
 | Complete | Include a detailed README section titled exactly `My AI Usage` | README records ChatGPT, Codex, the ImageGen interaction, observed testing, manual work, and the author's own supplied reflection. |
 | Partial | Be prepared to discuss how AI was used effectively and responsibly at interview | The author's reflection is documented. Personal interview preparation remains the author's responsibility. |
 | Complete | Provide a comprehensive README with project explanation, local setup for both apps, screenshots, and AI section | README covers architecture, installation, Atlas, security, tests, ten screenshot links, and the completed My AI Usage section. |
