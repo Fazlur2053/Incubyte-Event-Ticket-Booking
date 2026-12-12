@@ -1,8 +1,31 @@
 # Phase 5 final test report
 
-The final verification ran on 11 December 2026 using Node.js 22.23.4 and npm 10.9.9. Automated integration tests and live browser checks used `event_ticket_test`. The browsers connected through temporary local servers whose Atlas account was verified to have only `readWrite` on that database.
+The original Phase 5 verification ran on 11 December 2026 using Node.js 22.23.4 and npm 10.9.9. Automated integration tests and live browser checks used `event_ticket_test`. The browsers connected through temporary local servers whose Atlas account was verified to have only `readWrite` on that database.
 
-## Automated results
+## Submission rerun on 12 December 2026
+
+Codex repeated the automated checks with Node.js 22.23.4 and npm 10.9.9 after the sixth commit correction. Both full test suites ran with coverage. The backend integration helper requires `event_ticket_test`. The 89 passing tests below are a fresh run of the existing tests. The owner’s own checks are recorded separately in the [README](../README.md#testing-and-verification).
+
+| Command | Result |
+| --- | --- |
+| `npm.cmd test -w backend -- --coverage --roots=tests --roots=src --collectCoverageFrom=src/**/*.ts --coverageReporters=text --coverageReporters=html` | Jest passed 67 tests across 8 suites. |
+| `npm.cmd test -w frontend -- --coverage` | Vitest passed 22 tests across 6 files. |
+| `npm.cmd run typecheck` | Both workspaces passed. |
+| `npm.cmd run lint` | ESLint passed. |
+| `npm.cmd run build` | Backend TypeScript and frontend Vite builds passed. |
+| `npm.cmd run format:check` | All files selected by Prettier passed. The project excludes the evidence folders. |
+| `git diff --check` | Passed on tracked documentation changes. A separate check of the recovered transcript found 3,338 whitespace diagnostics, all inside copied source blocks. |
+
+| Rerun coverage | Statements | Branches | Functions | Lines |
+| --- | ---: | ---: | ---: | ---: |
+| Backend | 93.53% | 87.96% | 95.34% | 94.25% |
+| Frontend | 88.41% | 83.24% | 91.34% | 92.95% |
+
+The transcript contains original mixed line endings and trailing whitespace. Its SHA-256 matches the recovery report. Removing those bytes would change the evidence. A full diff check that includes the transcript flags this file.
+
+The 11 December coverage and browser evidence below remains dated to that run. Frontend branch coverage differed between runs. No browser or development database verification was repeated during this documentation update.
+
+## Automated results on 11 December
 
 | Command | Observed result |
 | --- | --- |

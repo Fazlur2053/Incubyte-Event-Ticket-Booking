@@ -1,12 +1,14 @@
 # Incubyte assessment checklist and implementation plan
 
-Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record checks against all four pages. This checklist was updated after the five commits were created and pushed to the public repository.
+Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record checks against all four pages. The attribution audit covers six published commits through `8da490e`. The separate seventh commit records the evidence and audit corrections.
+
+Of 36 mandatory assessment rows, 30 are complete, 5 partial and 1 missing. The five additional project checks are complete. Optional deployment was outside scope. These 42 rows are the project’s mapping of the assessment and acceptance checks.
 
 ## Original assessment requirements
 
 ### Page 1 — Objective and REST API
 
-| Status | Requirement | Planned implementation and API | Verification and user interface |
+| Status | Requirement | Implementation and API | Verification and user interface |
 | --- | --- | --- | --- |
 | Complete | Design, build, and test a full-stack event ticket booking system | Express API and React SPA in one fresh npm workspace | Run the registration, event, booking, cancellation, and admin journeys end to end |
 | Complete | Use an approved backend stack and persistent database | `backend/src/app.ts`, `backend/src/server.ts`, `backend/src/config/database.ts`. Select Node.js, TypeScript, Express, MongoDB, and Mongoose from the permitted options. | Run API integration tests against a dedicated persistent MongoDB database and check data across an app restart |
@@ -24,7 +26,7 @@ Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pd
 
 ### Page 2 — Business rules and frontend
 
-| Status | Requirement | Planned implementation and API | Verification and user interface |
+| Status | Requirement | Implementation and API | Verification and user interface |
 | --- | --- | --- | --- |
 | Complete | Reject duplicate codes on create and update with a clear error | Event validation and unique index preserve uniqueness under concurrent requests. Map duplicate-key errors to HTTP 409. | `events.test.ts` covers duplicate create and update and verifies the original record. Admin form displays the conflict. |
 | Complete | Require a whole ticket count of at least one and at most the available seats. Invalid requests preserve inventory and return a clear error. | Strict body validation and conditional seat decrement in the booking service. | `bookings.test.ts` covers zero, negative, fractional, string, missing, and excessive quantities, along with seat and booking counts after rejection. Booking form displays errors. |
@@ -37,28 +39,28 @@ Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pd
 | Complete | Provide a Book button that opens a quantity selection and is disabled for sold-out or started events | `EventCard.tsx`, `BookingForm.tsx`. | `BookingFlow.test.tsx` covers disabled buttons, validation, total display, booking success, and refreshed inventory. |
 | Complete | Provide My Bookings and offer cancellation only on eligible bookings | `BookingsPage.tsx`. | `BookingsPage.test.tsx` checks both statuses, cancellation eligibility, user feedback, and refreshing after cancellation. |
 | Complete | Provide admin UI to add, edit, delete, and add seats | `AdminPage.tsx` and reusable event forms. | `AdminPage.test.tsx` checks the role guard and the admin forms and actions. Chrome exercised all four mutations using a temporary admin account in the dedicated Atlas test database. |
-| Partial | Demonstrate meaningful, high-coverage TDD, especially backend Red–Green–Refactor | Phases 3 and 4 record actual failing and passing runs in their test reports. The five published commits are broad snapshots, not a detailed chronological test-first history. | Documented RED, GREEN, and refactor runs exist. The Git history does not independently demonstrate each failing test followed by its implementation and passing test. See the final audit. |
+| Partial | Demonstrate meaningful, high-coverage TDD, especially backend Red–Green–Refactor | The Phase 3 and 4 reports record failing tests, passing implementations and refactoring. | The six reviewed commits group tests with implementation. They cannot independently demonstrate every Red–Green–Refactor cycle. |
 | Complete | Write readable, maintainable, documented code with clear naming and appropriate SOLID practices | Keep modules organized by domain with small request handlers and business logic in services. | Review code and run linting, type checks, tests, and builds. |
 
 ### Pages 3–4 — Process, AI transparency, and submission
 
-| Status | Requirement | Planned evidence |
+| Status | Requirement | Evidence |
 | --- | --- | --- |
-| Partial | Use Git and commit frequently with descriptive messages | Four descriptive commits were created and pushed to the public `main` branch: `c9d69e8` (workspace), `ffd749f` (backend), `054efb5` (frontend), and `b6dcd8e` (documentation). These are broad implementation snapshots and do not establish a detailed chronological TDD history. |
-| Complete | Co-author every commit that used AI, including tests, debugging, and scaffolding | All five commits include the OpenAI Codex co-author trailer. The documentation commit also includes the OpenAI ChatGPT co-author trailer. The trailers follow the assessment's requested format. |
+| Partial | Use Git and commit frequently with descriptive messages | Six descriptive commits cover setup, the API, the SPA and three documentation updates. The backend and frontend commits each group substantial changes. The seventh commit adds evidence and corrections. |
+| Partial | Co-author every commit that used AI, including tests, debugging, and scaffolding | Commits 1–3 credit Codex, 4–5 credit Codex and ChatGPT, and corrected commit 6 credits ChatGPT alone. Git recognizes eight trailers in those six commits. The first five use one empty line before the trailers. The PDF requests two. Commit 6 and the separate evidence update credit their respective tools with two empty lines. [Attribution audit](test-reports/phase-5-final-audit.md#commit-attribution) |
 | Complete | Include a detailed README section titled exactly `My AI Usage` | README records ChatGPT, Codex, the ImageGen interaction, observed testing, manual work, and the author's own supplied reflection. |
 | Partial | Be prepared to discuss how AI was used effectively and responsibly at interview | The author's reflection is documented. Personal interview preparation remains the author's responsibility. |
 | Complete | Provide a comprehensive README with project explanation, local setup for both apps, screenshots, and AI section | README covers architecture, installation, Atlas, security, tests, ten screenshot links, and the completed My AI Usage section. |
 | Complete | Provide an actual test report | The Phase 3, Phase 4, and final reports record executed commands, test outcomes, coverage, and browser evidence. |
-| Missing | Include every complete AI conversation under root `prompts/` or via public share links | Two local Codex records are inventoried as derived Markdown transcripts, not official native exports. The ChatGPT share link identifies one conversation but is not a complete account export. The complete original conversation-history requirement remains outstanding. See `prompts/INVENTORY.md`. |
-| Partial | Fresh repository with the first commit dated after assessment receipt | A fresh repository was used. The first commit is `c9d69e8`; compare its recorded commit date with the assessment receipt date to confirm this requirement. Do not infer or backdate the date. |
+| Missing | Include every complete AI conversation under root `prompts/` or via public share links | The [inventory](prompts/INVENTORY.md) covers one Codex thread and one ChatGPT conversation. Codex recovery stops before the end of the work. The ChatGPT link returned HTTP 503 in an earlier Incognito check and HTTP 404 in the signed-out recheck. No complete ChatGPT export is supplied. |
+| Partial | Fresh repository with the first commit dated after assessment receipt | The recovery shows the PDF and no Git repository on 11 December, followed by initialization. The root commit `c9d69e8` dates to 12 December 2026 at 02:45:11 IST. The external receipt date has not been independently checked. |
 | Complete | Submit original work | The initial workspace contained the PDF and empty tooling folders. The implementation originated here, with documented provenance for the generated image. |
 | Complete | Submit a public GitHub repository link or Git bundle | Public repository published: https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking. The `main` branch was pushed and tracks `origin/main`. |
 | Not applicable | Submit a live deployment link for bonus credit | The assessment identifies deployment as a bonus. It is outside this submission audit. |
 
 ### Additional user requirements and acceptance checks
 
-| Status | Requirement | Planned verification |
+| Status | Requirement | Verification |
 | --- | --- | --- |
 | Complete | Reject invalid IDs, missing records, malformed input, duplicates, expired credentials, and unauthorized roles with appropriate statuses. Handle database failures without exposing internals. | Test central error mapping, validation, and API response shapes in backend integration tests. |
 | Complete | Prevent overselling, partial booking writes, and partial cancellations | Run concurrent Supertest API requests against a persistent replica set and assert final inventory and booking records. Exercise a transaction failure and verify rollback. |
@@ -82,3 +84,4 @@ prompts/
 screenshots/
 test-reports/
 README.md
+```

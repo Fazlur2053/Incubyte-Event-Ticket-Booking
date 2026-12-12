@@ -4,17 +4,14 @@ The four-page assessment PDF was reviewed against the implementation, API contra
 
 ## Requirement totals
 
-The checklist contains 41 mandatory rows and one optional deployment row. The mandatory rows include 36 rows mapped to the PDF and five additional project acceptance checks.
+The [checklist](../ASSESSMENT-CHECKLIST.md) groups the PDF into 36 mandatory rows and one bonus deployment row. Five other rows cover additional project checks. The mandatory count excludes project-specific checks and the bonus.
 
-| Status | Count |
-| --- | ---: |
-| Complete | 36 |
-| Partial | 4 |
-| Missing | 1 |
-| Not applicable | 1 |
-| Total | 42 |
-
-The [assessment checklist](../ASSESSMENT-CHECKLIST.md) maps each requirement to implementation and evidence.
+| Scope | Complete | Partial | Missing | Not applicable | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mandatory assessment | 30 | 5 | 1 | 0 | 36 |
+| Additional project checks | 5 | 0 | 0 | 0 | 5 |
+| Optional deployment | 0 | 0 | 0 | 1 | 1 |
+| All checklist rows | 35 | 5 | 1 | 1 | 42 |
 
 ## Verified implementation
 
@@ -28,38 +25,40 @@ The [assessment checklist](../ASSESSMENT-CHECKLIST.md) maps each requirement to 
 | Cancellation rules | Ownership, cutoff before start, seat restoration exactly once, duplicate prevention under simultaneous requests, and preserved history after archiving. |
 | React SPA | Registration, sign-in, protected routes, events and filters, ticket quantity and confirmation, My Bookings, and admin forms. Chrome and Edge verified responsive layouts at three widths. |
 | Originality and provenance | The first inspection found only the assessment PDF and empty tooling folders. The application was built in the assessment workspace. The generated venue image and its prompt are documented in the frontend report. |
-| Quality and evidence | Final static checks passed, one real validation defect was fixed with recorded RED and GREEN evidence, and 89 tests passed across both workspaces. |
-| Submission file review | The prospective file set contained 94 files. The scan found no matches for the current local Atlas URIs, JWT secret, or checked credential patterns across 80 text files. Git excludes the private environment file and generated build and coverage outputs. All ten README screenshot links resolve. |
+| Quality and evidence | Type checks, lint, formatting and production builds passed, one real validation defect was fixed with recorded RED and GREEN evidence, and 89 tests passed across both workspaces. |
+| Submission file review | The original Phase 5 scan covered 94 prospective files, including 80 text files. The separate submission review checks the added evidence and documentation, including original image hashes and privacy redactions. All ten README screenshot paths resolve. Git ignores the private environment file, builds and coverage outputs. |
 
 [Final test report](phase-5-final-test-report.md) · [Backend API contract](../backend/API.md) · [Project README](../README.md)
 
-## Incomplete requirements and smallest corrections
+## Commit attribution
 
-| Requirement | Status | Gap and evidence |
+The six-commit review ends at `8da490e`. The final evidence update is listed separately so that its own changes are clearly distinguished from the five edits in the sixth commit.
+
+| Commit | Subject | Recorded AI co-authors | Empty lines before trailers |
+| --- | --- | --- | ---: |
+| `c9d69e8` | chore: initialize assessment workspace | OpenAI Codex | 1 |
+| `ffd749f` | feat(backend): implement event booking API | OpenAI Codex | 1 |
+| `054efb5` | feat(frontend): implement ticket booking app | OpenAI Codex | 1 |
+| `b6dcd8e` | docs: add assessment evidence and submission guide | OpenAI Codex and OpenAI ChatGPT | 1 |
+| `d7a0549` | docs: update final assessment audit and checklist | OpenAI Codex and OpenAI ChatGPT | 1 |
+| `8da490e` | docs: finalize assessment commit history | OpenAI ChatGPT | 2 |
+| Seventh commit | docs: finalize AI history evidence and assessment audit | OpenAI Codex and OpenAI ChatGPT | 2 |
+
+The owner confirmed that ChatGPT assisted with the five documentation edits originally published as `dbf2a74`. No Codex assistance was established for those edits. The replacement `8da490eefc0f136ebd8c45ee80b6675bdd9d4652` preserves the original author, parent `d7a0549`, and tree `e7a3e115254ed5db6185bdfcbbd0f9a7bc551c5c`. A remote check confirmed the replacement on GitHub before the seventh commit. The first five hashes are unchanged. Git recognizes eight co-author trailers across the six reviewed commits. The separate evidence update credits both tools.
+
+## Remaining requirements
+
+| Requirement | Status | Evidence and next step |
 | --- | --- | --- |
-| Red–Green–Refactor evidence in Git history | Partial | The reports record actual failing and passing runs. The five published commits are broad snapshots and do not independently demonstrate a detailed chronological test-first history. The existing dated reports preserve the available RED, GREEN, and refactor evidence. |
-| Frequent descriptive Git commits | Partial | Four descriptive commits were created and pushed to the public `main` branch: `c9d69e8` (workspace), `ffd749f` (backend), `054efb5` (frontend), and `b6dcd8e` (documentation). These commits group implementation snapshots rather than documenting every development step chronologically. |
-| AI commit co-authorship | Complete | All five commits include the OpenAI Codex co-author trailer. The documentation commits (b6dcd8e and d7a0549) also include the OpenAI ChatGPT co-author trailer.. The trailers follow the assessment's requested format. |
-| AI discussion at interview | Partial | The author supplied their review and learning reflection in the README. Interview readiness still depends on their ability to explain the documented decisions and results. |
-| Complete original AI histories | Missing | Two project-linked Codex records are inventoried as derived Markdown transcripts, not official native exports. The ChatGPT share link identifies one conversation but is not a complete account export. The complete original conversation-history requirement remains outstanding. See `prompts/INVENTORY.md`. |
-| Fresh repository and first commit after receipt | Partial | A fresh repository was used. The first commit is `c9d69e8`. Compare its actual recorded commit date with the assessment receipt date before claiming that this timing requirement is satisfied. |
-| Public GitHub URL or verified Git bundle | Complete | The public GitHub repository has been created and the `main` branch has been pushed successfully. The local branch tracks `origin/main`. Repository: https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking |
-| Live deployment link | Not applicable | The PDF treats deployment as a bonus, so it is outside this submission audit. |
+| Red–Green–Refactor evidence in Git history | Partial | Dated reports preserve real failing and passing runs. The implementation commits combine tests and code. Use the reports to explain the sequence and retain the original history. |
+| Frequent descriptive Git commits | Partial | Descriptive subjects identify the milestones. The API and SPA commits group substantial work. Continue making focused commits for future changes. |
+| AI commit co-authorship | Partial | Page 3 requests two empty lines. The first five trailer blocks have one. Retain the published history, disclose the difference and use two empty lines for subsequent work. |
+| AI discussion at interview | Partial | The README records the owner’s reflection. The owner should be ready to explain the tests, transaction design and how AI suggestions were checked. |
+| Complete original AI histories | Missing | The [inventory](../prompts/INVENTORY.md) documents overlapping Codex snapshots and the only ChatGPT conversation. The owner reported HTTP 503 in Incognito. A signed-out request returned HTTP 404 on 12 December. Supply a qualifying Codex record through the end of the work and verify the complete ChatGPT exchange publicly or supply its original export. |
+| Fresh repository and first commit after receipt | Partial | The [recovery](../prompts/codex-complete-conversation.md) shows the PDF before Git initialization on 11 December 2026 (source lines 20, 24, 77, 92 and 128). The root commit `c9d69e8` dates to 12 December at 02:45:11 IST. The PDF matches the root copy. Compare the original delivery timestamp with that commit to close the independent receipt check. |
 
-## Submission gate
+## Submission status
 
-**PUBLISHED — FINAL REVIEW STILL REQUIRED**
+**Published on [GitHub](https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking). Mandatory evidence remains outstanding.** The deployment link is an optional bonus and was outside scope. The dated [commit plan](phase-5-commit-plan.md) documents the original proposal. The table above records the actual attribution review.
 
-The application, reports, screenshots, README, and author's reflection have been reviewed. The four planned commits are present on the public GitHub repository.
-
-The following assessment limitations remain:
-
-1. Complete original AI conversation history is outstanding. The repository identifies the available Codex records and ChatGPT share link without claiming that they constitute every original AI session.
-2. Detailed chronological TDD commit-history evidence is partial. The reports document test runs, but the four broad commits do not recreate a test-first development history.
-3. The first commit date must be compared with the assessment receipt date before claiming that the fresh-repository timing requirement is satisfied.
-
-The public repository is available at:
-
-https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking
-
-[Assessment checklist](../ASSESSMENT-CHECKLIST.md) · [AI conversation inventory](../prompts/INVENTORY.md) · [Final test report](phase-5-final-test-report.md) · [Commit plan](phase-5-commit-plan.md)
+[Assessment checklist](../ASSESSMENT-CHECKLIST.md) · [AI conversation inventory](../prompts/INVENTORY.md) · [Final test report](phase-5-final-test-report.md)

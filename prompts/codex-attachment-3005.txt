@@ -1,0 +1,175 @@
+# Complete the Incubyte Assessment Corrections and Submission
+
+You are working in the existing repository:
+
+`[REDACTED-PROJECT-PATH]`
+
+I authorize you to proceed with the remaining assessment corrections and submission work. Do not stop after producing a plan. Inspect the actual repository and original assessment PDF, then implement, test, commit, and publish the corrections.
+
+## 1. Preserve the existing project
+
+- Do not change application functionality or rewrite application code.
+- Do not delete existing reports, screenshots, test evidence, or conversation-recovery artifacts.
+- Never expose, copy, or commit `.env` files, database credentials, JWT secrets, tokens, or other secrets.
+- Inspect `git status` before making changes.
+- Preserve all existing uncommitted conversation-recovery files.
+- Do not discard or overwrite user work.
+- Do not fabricate development activity, test results, AI usage, dates, or evidence.
+
+## 2. Correct the sixth commit's AI attribution
+
+The current published sixth commit is:
+
+`dbf2a74865f03a4dd91e16fefc56741eee7f0135`
+
+The user has confirmed that ChatGPT assisted with the five documentation edits included in this commit.
+
+Correct its commit message to:
+
+```text
+docs: finalize assessment commit history
+
+
+Co-authored-by: OpenAI ChatGPT <AI@users.noreply.github.com>
+```
+
+Requirements:
+- Add ChatGPT attribution only.
+- Do not add a Codex trailer to this sixth commit.
+- Preserve the original commit's file contents, author, and parent.
+- Use exactly two empty lines before the trailer.
+- Preserve the five preceding commit hashes.
+- Create a local backup reference before amending.
+- Verify the commit tree is identical before and after amendment.
+- Verify the final parent is `d7a0549` and the history still contains six commits.
+
+Then publish the corrected latest commit using an explicit `--force-with-lease` that checks the previously verified remote hash. Do not use an unconditional force-push. If the remote has changed or branch protection prevents the push, stop and report the issue.
+
+## 3. Inspect and finalize Codex AI conversation evidence
+
+Inspect these existing recovery artifacts and their verification report:
+
+- `prompts/codex-complete-conversation.md`
+- `prompts/codex-recovery-verification.md`
+- `prompts/INVENTORY.md`
+- `prompts/codex-media/`
+
+Also inspect the original recovered JSONL files and confirm which original files can safely be included as evidence.
+
+Requirements:
+- Preserve the original recovered Codex JSONL history wherever safe and permitted by the assessment.
+- Include the complete recovered Codex conversation evidence and its verification report.
+- Preserve all 16 recovered images and their associations with the conversation.
+- Preserve the documented truncation markers and redactions; do not pretend redacted or truncated material is complete.
+- Inspect for credentials, personal secrets, unrelated private information, local paths, and internal runtime material before committing or publishing.
+- Do not publish secrets or unrelated private material.
+- If a file cannot safely be published, explain why and document the limitation.
+- Keep the inventory accurate and consistent with the actual files.
+
+The user used Codex and one ChatGPT conversation for this assessment. Do not claim that Codex was the only AI tool used.
+
+## 4. Include the ChatGPT conversation reference honestly
+
+Include this ChatGPT share link in the AI usage documentation:
+
+`https://chatgpt.com/share/6b1c61c8-3f78-83ee-b530-7a3175a67536`
+
+The link previously returned HTTP 503 during an Incognito verification attempt, although the original conversation remained accessible to the user when logged in.
+
+Requirements:
+- Include the link regardless of its availability.
+- Do not claim it works unless you independently verify that it opens successfully.
+- Record that it returned HTTP 503 during the previous verification attempt.
+- Do not fabricate a ChatGPT transcript or claim that the Codex transcript contains ChatGPT messages.
+- Do not mark the complete AI conversation-history requirement as satisfied merely because the Codex history is included.
+- Do not wait for a ChatGPT data export before completing the other submission work.
+
+## 5. Correct assessment documentation
+
+Inspect the original PDF and update:
+
+- `ASSESSMENT-CHECKLIST.md`
+- `test-reports/phase-5-final-audit.md`
+- `test-reports/phase-5-final-test-report.md`, if its counts or claims need updating.
+- `README.md`, particularly the existing `My AI Usage` section.
+- `prompts/INVENTORY.md`, where needed.
+
+Use the six-commit attribution findings:
+
+1. `c9d69e8`: Codex
+2. `ffd749f`: Codex
+3. `054efb5`: Codex
+4. `b6dcd8e`: Codex and ChatGPT
+5. `d7a0549`: Codex and ChatGPT
+6. Corrected `dbf2a74`: ChatGPT only
+
+The first five commits have one empty line before their trailer blocks, while the PDF requests two. Disclose this historical formatting discrepancy. Do not rewrite the first five commits just to fix whitespace.
+
+Use the corrected audit classifications proposed in the previously reviewed correction plan, but independently verify every total against the original assessment and current documents. Do not blindly copy inconsistent totals.
+
+Keep these limitations honest:
+- TDD evidence is partial because the published commits do not independently demonstrate every Red–Green–Refactor cycle.
+- Frequent incremental commit evidence is partial because implementation commits group substantial changes.
+- Historical co-author spacing in the first five commits differs from the PDF's requested format.
+- The ChatGPT share link was previously inaccessible during verification.
+- Codex history is recovered, but the complete ChatGPT history is not yet independently supplied or verified.
+
+Do not mark a mandatory requirement Complete without evidence.
+
+## 6. Final verification
+
+Rerun the relevant checks without changing application behavior:
+
+- Backend tests
+- Frontend tests
+- Backend and frontend type checks
+- Lint
+- Prettier check
+- Production builds
+- `git diff --check`
+
+Use the existing test commands from the package files and existing reports. Report actual results, not assumed results.
+
+Verify:
+- The sixth commit has exactly one ChatGPT trailer and no Codex trailer.
+- The first five commit hashes remain unchanged.
+- The corrected sixth commit is published.
+- All intended Codex evidence files are included.
+- The ChatGPT link and its verification limitation are documented.
+- The README, checklist, audit, inventory, and test report agree.
+- No secrets or unrelated private files are committed.
+- No recovery artifacts are accidentally lost.
+
+## 7. Commit the documentation and evidence corrections
+
+After the sixth commit has been corrected and published:
+
+Create a separate seventh commit containing the verified documentation and safe AI-history evidence updates.
+
+Suggested subject:
+
+`docs: finalize AI history evidence and assessment audit`
+
+Attribute this seventh commit accurately to both OpenAI Codex and OpenAI ChatGPT, because both tools assisted with preparing these corrections. Use the assessment's requested two-empty-line formatting for its trailers.
+
+Do not combine these changes into the amended sixth commit.
+
+Push the seventh commit normally. If a push fails, diagnose the cause without resetting, discarding work, or force-pushing unrelated history.
+
+## 8. Final submission report
+
+At completion, provide:
+
+1. Final GitHub repository URL.
+2. Final published commit hashes and subjects.
+3. Confirmation that the first five commit hashes were preserved.
+4. Confirmation of the sixth commit's corrected attribution.
+5. The exact list of Codex AI-history files included.
+6. The ChatGPT share link and its verified availability status.
+7. Actual backend/frontend test counts and all other verification results.
+8. Updated mandatory and optional assessment requirement totals.
+9. Every remaining Partial or Missing requirement, with a concise explanation.
+10. Any evidence that could not safely be published.
+11. Confirmation that no secrets were committed.
+
+Work carefully and complete all safe, authorized steps. If an unexpected conflict, security concern, or assessment ambiguity prevents a step, stop only that step, preserve the work, and explain the precise issue.

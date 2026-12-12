@@ -157,11 +157,17 @@ I set up the Atlas project and cluster, configured separate database users with 
 
 AI helped me break a large assessment into manageable phases and learn how to structure a full-stack application, design REST APIs, and follow Red–Green–Refactor. The booking work showed me how transactions protect against overselling. I also learned why test databases, secret handling, meaningful assertions, and honest Git history matter. I used ChatGPT for guidance and explanations and Codex for implementation and testing in the repository. The process taught me to review generated code and verify results before relying on them. I want to keep improving at debugging, reviewing, and explaining the implementation independently.
 
-The `prompts/` directory contains two readable Markdown transcripts derived from local Codex JSONL records. The main transcript contains 65 genuine conversation messages. The additional transcript documents 43 automatic tool-approval reviews and contains no independent conversation turns. No official native Codex export is included. I used ChatGPT for planning, explanations, technical decisions, and phase-by-phase guidance. Its complete conversation export is absent, and the assessment’s complete AI conversation-history requirement remains outstanding. See the [AI conversation inventory](prompts/INVENTORY.md).
+### Conversation records and attribution
+
+I used [one ChatGPT conversation](https://chatgpt.com/share/6b1c61c8-3f78-83ee-b530-7a3175a67536) throughout the assessment. I could access it while signed in. An earlier Incognito check returned HTTP 503. A signed-out request on 12 December returned HTTP 404. Public access and the completeness of the shared exchange remain unverified. No ChatGPT export is included.
+
+The [Codex recovery](prompts/codex-complete-conversation.md) covers 90 messages, 395 tool interactions and 16 image occurrences. The [saved message records](prompts/codex-saved-messages.jsonl) cover the same conversation through the later submission request, with 23 user and 79 assistant messages. These overlapping snapshots omit later activity. The [inventory](prompts/INVENTORY.md) documents privacy redactions, source truncation, two pasted prompts and why raw runtime logs remain private. **The complete AI conversation-history requirement remains outstanding.**
+
+The [attribution audit](test-reports/phase-5-final-audit.md#commit-attribution) records the six reviewed commits and the separate evidence update. ChatGPT helped prepare the five documentation edits in the sixth commit. Its corrected message credits ChatGPT alone. The first five commits retain one blank line before their trailer blocks. The assessment requests two.
 
 ### Testing and Verification
 
-ChatGPT provided planning, technical explanations, debugging guidance, and testing guidance. Codex assisted with code implementation. I ran the final automated checks and performed the manual browser verification myself.
+ChatGPT provided planning, technical explanations, debugging guidance, and testing guidance. Codex assisted with code implementation. I ran the following automated checks and performed the manual browser verification myself. The [test report](test-reports/phase-5-final-test-report.md) also records a separate Codex rerun on 12 December 2026.
 
 **Automated checks**
 

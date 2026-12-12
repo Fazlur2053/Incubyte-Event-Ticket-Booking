@@ -1,0 +1,149 @@
+# Final Assessment Compliance Audit – Incubyte Event Ticket Booking System
+
+I want you to perform a thorough, independent final audit of this project to determine whether it is fully completed according to the original assessment PDF.
+
+**Original assessment PDF:**
+`assessment/Incubyte_Assessment.pdf.pdf`
+
+**GitHub repository:**
+https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking
+
+## 1. Read the assessment first
+
+- Read the entire original assessment PDF, including all pages, requirements, instructions, evaluation criteria, and submission guidelines.
+- Do not rely solely on the README, checklist, or previous audit reports.
+- Extract every mandatory and optional requirement from the original PDF.
+- Preserve the assessment's actual wording and distinguish mandatory requirements from optional recommendations.
+
+## 2. Inspect the complete project
+
+Independently inspect the actual implementation, including:
+
+- Backend source code, APIs, services, models, middleware, and validation.
+- Frontend source code, pages, components, routing, and responsiveness.
+- Authentication, authorization, security, and error handling.
+- MongoDB integration, persistence, transactions, and booking concurrency.
+- Backend and frontend automated tests.
+- Test reports and browser-testing evidence.
+- README, setup instructions, screenshots, and documentation.
+- Git history, commit messages, AI co-author trailers, and repository status.
+- `prompts/` and AI usage documentation.
+- Deployment status, if required by the assessment.
+
+Do not assume a feature is implemented just because it is mentioned in documentation. Verify it against the actual code and available evidence.
+
+## 3. Execute appropriate verification
+
+Where practical, run the relevant commands to verify:
+
+- Backend tests.
+- Frontend tests.
+- TypeScript checks.
+- Linting.
+- Formatting checks.
+- Production builds.
+- Other assessment-specific validation.
+
+Do not modify the application or its configuration while performing this audit.
+
+Do not expose, print, or copy secrets from `.env`, database connection strings, JWT secrets, or other credentials.
+
+## 4. Evaluate every assessment requirement
+
+Create a detailed compliance table with these columns:
+
+| Assessment Requirement | Mandatory/Optional | Status | Actual Evidence | Remaining Work |
+|---|---|---|---|---|
+
+Use only these statuses:
+
+- **Complete:** Directly verified and supported by evidence.
+- **Partial:** Implemented or documented, but some part is incomplete or insufficiently demonstrated.
+- **Missing:** Not implemented or not provided as required.
+- **Not Applicable:** Clearly not required or applicable.
+
+For every Partial or Missing item, explain exactly why it does not fully satisfy the assessment.
+
+## 5. Pay special attention to these areas
+
+Do not overlook:
+
+1. Whether the implementation satisfies every functional requirement in the PDF.
+2. Whether the TDD requirement is genuinely demonstrated, including Red–Green–Refactor evidence.
+3. Whether Git commits demonstrate the requested development process.
+4. Whether every AI-assisted commit has the required co-author attribution.
+5. Whether complete original AI conversation histories are included as required.
+6. Whether the README contains all required sections, including the exact heading `My AI Usage`.
+7. Whether the repository and submission evidence satisfy the assessment instructions.
+8. Whether any requirement is claimed as Complete without sufficient evidence.
+9. Whether any documentation is outdated, contradictory, or inaccurate.
+
+The repository currently has these known commits:
+
+- `c9d69e8` – chore: initialize assessment workspace
+- `ffd749f` – feat(backend): implement event booking API
+- `054efb5` – feat(frontend): implement ticket booking app
+- `b6dcd8e` – docs: add assessment evidence and submission guide
+- `d7a0549` – docs: update final assessment audit and checklist
+- `dbf2a74` – docs: finalize assessment commit history
+
+Verify these against the actual Git history rather than assuming they are correct.
+
+Previous documentation identifies complete original AI conversation history as an outstanding requirement. Independently verify whether this is still true. Do not treat derived transcripts or a single ChatGPT share link as complete original conversation exports unless the assessment permits that.
+
+## 6. Identify discrepancies
+
+Compare the actual project against:
+
+- The original PDF.
+- `ASSESSMENT-CHECKLIST.md`.
+- `test-reports/phase-5-final-audit.md`.
+- `test-reports/phase-5-final-test-report.md`.
+- `README.md`.
+
+Identify any inconsistencies between these sources.
+
+If the checklist or audit claims something that cannot be independently verified, flag it rather than accepting it.
+
+## 7. Final report
+
+Provide the following:
+
+### A. Overall verdict
+Choose one:
+
+- Fully compliant – all mandatory requirements verified.
+- Substantially complete – only minor gaps remain.
+- Partially compliant – important requirements remain incomplete.
+- Not ready for submission – significant mandatory requirements are missing.
+
+### B. Compliance summary
+Count the total number of Complete, Partial, Missing, and Not Applicable requirements.
+
+### C. Mandatory outstanding requirements
+List every remaining mandatory requirement, ordered by importance.
+
+### D. Optional improvements
+Separate optional recommendations from mandatory assessment requirements.
+
+### E. Submission readiness
+Clearly answer:
+
+- Is the project ready to submit right now?
+- What could cause marks to be deducted?
+- What is the most important remaining issue?
+- What should I fix before the deadline?
+
+### F. Evidence
+For every important conclusion, mention the exact file path, test result, Git commit, or PDF page that supports it.
+
+## Important restrictions
+
+- This is an audit only. Do not edit files, implement features, create commits, push changes, or modify the repository.
+- Do not fabricate test results, development history, AI conversations, or evidence.
+- Do not mark something Complete merely because it is described in the README.
+- Do not silently ignore requirements that are difficult to verify.
+- Clearly distinguish verified facts from assumptions and unavailable evidence.
+- Be strict and honest. I want to know the actual submission readiness, not just reassurance.
+
+Start by reading the complete original assessment PDF, then audit the project systematically.
