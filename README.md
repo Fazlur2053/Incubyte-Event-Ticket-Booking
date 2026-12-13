@@ -159,7 +159,7 @@ AI helped me break a large assessment into manageable phases and learn how to st
 
 ### Conversation records and attribution
 
-I used [one ChatGPT conversation](https://chatgpt.com/share/6b1c61c8-3f78-83ee-b530-7a3175a67536) throughout the assessment. I could access it while signed in. An earlier Incognito check returned HTTP 503. A signed-out request on 12 December returned HTTP 404. Public access and the completeness of the shared exchange remain unverified. No ChatGPT export is included.
+I used [one ChatGPT conversation](https://chatgpt.com/share/6b1c61c8-3f78-83ee-b530-7a3175a67536) throughout the assessment. I could access it while signed in. An earlier Incognito check returned HTTP 503. A signed-out request on 12 December returned HTTP 404. The [privacy-redacted JSON](prompts/chatgpt-incubyte-assessment-conversation.json) comes from my ChatGPT data export. Its recorded update time is 12 December 2026 at 02:02 IST, before the later Git corrections. This historical record may omit subsequent exchanges. It does not establish full assessment compliance.
 
 The [Codex recovery](prompts/codex-complete-conversation.md) covers 90 messages, 395 tool interactions and 16 image occurrences. The [saved message records](prompts/codex-saved-messages.jsonl) cover the same conversation through the later submission request, with 23 user and 79 assistant messages. These overlapping snapshots omit later activity. The [inventory](prompts/INVENTORY.md) documents privacy redactions, source truncation, two pasted prompts and why raw runtime logs remain private. **The complete AI conversation-history requirement remains outstanding.**
 

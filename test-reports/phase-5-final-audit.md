@@ -8,10 +8,10 @@ The [checklist](../ASSESSMENT-CHECKLIST.md) groups the PDF into 36 mandatory row
 
 | Scope | Complete | Partial | Missing | Not applicable | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Mandatory assessment | 30 | 5 | 1 | 0 | 36 |
+| Mandatory assessment | 30 | 6 | 0 | 0 | 36 |
 | Additional project checks | 5 | 0 | 0 | 0 | 5 |
 | Optional deployment | 0 | 0 | 0 | 1 | 1 |
-| All checklist rows | 35 | 5 | 1 | 1 | 42 |
+| All checklist rows | 35 | 6 | 0 | 1 | 42 |
 
 ## Verified implementation
 
@@ -54,7 +54,7 @@ The owner confirmed that ChatGPT assisted with the five documentation edits orig
 | Frequent descriptive Git commits | Partial | Descriptive subjects identify the milestones. The API and SPA commits group substantial work. Continue making focused commits for future changes. |
 | AI commit co-authorship | Partial | Page 3 requests two empty lines. The first five trailer blocks have one. Retain the published history, disclose the difference and use two empty lines for subsequent work. |
 | AI discussion at interview | Partial | The README records the owner’s reflection. The owner should be ready to explain the tests, transaction design and how AI suggestions were checked. |
-| Complete original AI histories | Missing | The [inventory](../prompts/INVENTORY.md) documents overlapping Codex snapshots and the only ChatGPT conversation. The owner reported HTTP 503 in Incognito. A signed-out request returned HTTP 404 on 12 December. Supply a qualifying Codex record through the end of the work and verify the complete ChatGPT exchange publicly or supply its original export. |
+| Complete original AI histories | Partial | The [redacted ChatGPT extract](../prompts/chatgpt-incubyte-assessment-conversation.json) predates later Git work. Check for subsequent exchanges and provide a qualifying Codex history through the end of the work. The [inventory](../prompts/INVENTORY.md) records both cutoffs and the unsuccessful public link checks. |
 | Fresh repository and first commit after receipt | Partial | The [recovery](../prompts/codex-complete-conversation.md) shows the PDF before Git initialization on 11 December 2026 (source lines 20, 24, 77, 92 and 128). The root commit `c9d69e8` dates to 12 December at 02:45:11 IST. The PDF matches the root copy. Compare the original delivery timestamp with that commit to close the independent receipt check. |
 
 ## Submission status

@@ -2,7 +2,7 @@
 
 Source: [Original Incubyte assessment PDF](assessment/Incubyte_Assessment.pdf.pdf). The [final audit](test-reports/phase-5-final-audit.md) and [test report](test-reports/phase-5-final-test-report.md) record checks against all four pages. The attribution audit covers six published commits through `8da490e`. The separate seventh commit records the evidence and audit corrections.
 
-Of 36 mandatory assessment rows, 30 are complete, 5 partial and 1 missing. The five additional project checks are complete. Optional deployment was outside scope. These 42 rows are the project’s mapping of the assessment and acceptance checks.
+Of 36 mandatory assessment rows, 30 are complete and 6 are partial. The five additional project checks are complete. Optional deployment was outside scope. These 42 rows are the project’s mapping of the assessment and acceptance checks.
 
 ## Original assessment requirements
 
@@ -52,7 +52,7 @@ Of 36 mandatory assessment rows, 30 are complete, 5 partial and 1 missing. The f
 | Partial | Be prepared to discuss how AI was used effectively and responsibly at interview | The author's reflection is documented. Personal interview preparation remains the author's responsibility. |
 | Complete | Provide a comprehensive README with project explanation, local setup for both apps, screenshots, and AI section | README covers architecture, installation, Atlas, security, tests, ten screenshot links, and the completed My AI Usage section. |
 | Complete | Provide an actual test report | The Phase 3, Phase 4, and final reports record executed commands, test outcomes, coverage, and browser evidence. |
-| Missing | Include every complete AI conversation under root `prompts/` or via public share links | The [inventory](prompts/INVENTORY.md) covers one Codex thread and one ChatGPT conversation. Codex recovery stops before the end of the work. The ChatGPT link returned HTTP 503 in an earlier Incognito check and HTTP 404 in the signed-out recheck. No complete ChatGPT export is supplied. |
+| Partial | Include every complete AI conversation under root `prompts/` or via public share links | The [ChatGPT extract](prompts/chatgpt-incubyte-assessment-conversation.json) and [Codex records](prompts/INVENTORY.md) provide evidence for both tools. The extract may omit later exchanges, and the Codex snapshots end before the work was finished. |
 | Partial | Fresh repository with the first commit dated after assessment receipt | The recovery shows the PDF and no Git repository on 11 December, followed by initialization. The root commit `c9d69e8` dates to 12 December 2026 at 02:45:11 IST. The external receipt date has not been independently checked. |
 | Complete | Submit original work | The initial workspace contained the PDF and empty tooling folders. The implementation originated here, with documented provenance for the generated image. |
 | Complete | Submit a public GitHub repository link or Git bundle | Public repository published: https://github.com/Fazlur2053/Incubyte-Event-Ticket-Booking. The `main` branch was pushed and tracks `origin/main`. |

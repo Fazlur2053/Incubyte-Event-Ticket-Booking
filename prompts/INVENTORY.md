@@ -46,10 +46,26 @@ The supplemental file contains selected saved message records. An official compl
 
 ## ChatGPT
 
-The owner confirmed in the recovery approval at Codex line 2636 that one ChatGPT conversation covered the entire assessment, including planning, technical explanations, debugging and phase-by-phase guidance. That confirmation resolves the earlier conflicting session counts. The owner identified the [public ChatGPT conversation](https://chatgpt.com/share/6b1c61c8-3f78-83ee-b530-7a3175a67536) as the sole ChatGPT record.
+At Codex source line 2636, the owner confirmed [one ChatGPT conversation](https://chatgpt.com/share/6b1c61c8-3f78-83ee-b530-7a3175a67536) used for planning, technical explanations, debugging and phase-by-phase guidance. The owner extracted that conversation from the ChatGPT data export. The [repository copy](chatgpt-incubyte-assessment-conversation.json) contains the approved privacy redactions. The downloaded original was left unchanged.
 
-The owner reported that the original was available while signed in and that an Incognito check returned HTTP 503. An earlier request returned HTTP 200 with only a generic page. A separate signed-out request on 12 December 2026 returned HTTP 404. Public access to the actual messages and coverage through the last exchange remain unverified. No complete ChatGPT export is included. The Codex records contain no copy of the ChatGPT conversation.
+The JSON records an update at 02:02:06 IST on 12 December 2026, before later Git corrections. It contains 350 message records plus one root node. The 146 user and 204 assistant records include non-text and auxiliary records, so the total differs from the number of visible turns. The export references 44 images, two text attachments and one PDF. The references do not supply the attachment files.
+
+The seven approved privacy categories account for 228 replacements across 97 message records. A comparison with the source verified the structure, record order, identifiers, timestamps and all text outside those replacements.
+
+| Redaction label | Occurrences |
+| --- | ---: |
+| `[REDACTED-JWT-SECRET]` | 1 |
+| `[REDACTED-IP-ADDRESS]` | 1 |
+| `[REDACTED-DATABASE-CREDENTIAL]` | 46 |
+| `[REDACTED-PERSONAL-EMAIL]` | 37 |
+| `[REDACTED-OWNER-NAME]` | 20 |
+| `[REDACTED-LOCAL-PROFILE]` | 13 |
+| `[REDACTED-PROJECT-PATH]` | 110 |
+
+The database label covers usernames and password examples. The profile label covers local profiles, a machine name and Windows account identifiers. Repeated values count each time they occur. The redacted file is 657,240 bytes. Its SHA-256 is `d4fe5e0f027f945e43a290b52e44f3cf5478a34fe0b1180a530f1f9910ad4e84`.
+
+The owner reported that the original was available while signed in and that an Incognito check returned HTTP 503. An earlier request returned HTTP 200 with only a generic page. A separate signed-out request on 12 December 2026 returned HTTP 404. Public access to the actual messages remains unverified. The historical JSON may omit later interactions. The separate Codex evidence is unchanged.
 
 ## Submission status
 
-Pages 3 and 4 of the assessment require each history in its original saved or exported form or via a public share link. The complete-copy fallback applies when a tool cannot export or store the history. Codex stores local JSONL. This derived recovery is supporting evidence. Supply a qualifying Codex history through the end of the work. Verify the shared ChatGPT messages while signed out against the original first and last exchanges, or provide the complete original export with only the permitted privacy redactions.
+Pages 3 and 4 of the assessment require each history in its original saved or exported form or via a public share link. The complete-copy fallback applies when a tool cannot export or store the history. Codex stores local JSONL. The derived Codex recovery is supporting evidence. Supply a qualifying Codex history through the end of the work. Compare the last exchange in the extract with the original ChatGPT thread. Supply any later exchanges through an updated export or a verified public link. These records document AI use without establishing that every assessment requirement is satisfied.
